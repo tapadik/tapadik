@@ -1,3 +1,946 @@
-<html>
-    Hello World!
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tapadik Training & Professional Development</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:   #0D1B2A;
+    --amber:  #E8A833;
+    --clay:   #C4572A;
+    --cream:  #F7F2EC;
+    --slate:  #4A5568;
+    --teal:   #1A6B6B;
+    --plum:   #6B3A6B;
+    --sage:   #3A6B4A;
+    --dust:   #8B6355;
+    --light:  #FDFAF6;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--light);
+    color: var(--navy);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2.5rem;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--amber);
+    letter-spacing: 0.02em;
+  }
+  .nav-logo span { color: #fff; }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--amber); }
+  .nav-cta {
+    background: var(--amber);
+    color: var(--navy) !important;
+    padding: 0.45rem 1.1rem;
+    border-radius: 4px;
+    font-weight: 600 !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: #f0b93d !important; color: var(--navy) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding-top: 64px;
+    overflow: hidden;
+  }
+  .hero-left {
+    padding: 5rem 3rem 5rem 5rem;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--amber);
+    background: rgba(232,168,51,0.12);
+    border: 1px solid rgba(232,168,51,0.3);
+    padding: 0.35rem 0.9rem;
+    border-radius: 2px;
+    margin-bottom: 1.75rem;
+  }
+  .hero-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.6rem, 4.5vw, 4.2rem);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.08;
+    margin-bottom: 1.5rem;
+  }
+  .hero-headline em {
+    font-style: normal;
+    color: var(--amber);
+  }
+  .hero-sub {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.65);
+    max-width: 440px;
+    line-height: 1.75;
+    margin-bottom: 2.5rem;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--amber);
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 0.85rem 2rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: transform 0.15s, background 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: #f0b93d; transform: translateY(-1px); }
+  .btn-ghost {
+    background: transparent;
+    color: rgba(255,255,255,0.8);
+    font-weight: 500;
+    font-size: 0.9rem;
+    padding: 0.85rem 2rem;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-block;
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.6); color: #fff; }
+
+  /* ── MOSAIC ── */
+  .hero-right {
+    height: 100%;
+    min-height: 100vh;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    gap: 3px;
+    padding-top: 64px;
+  }
+  .tile {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1rem 1rem 0.9rem;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+    transition: filter 0.2s;
+  }
+  .tile:hover { filter: brightness(1.12); }
+  .tile-icon {
+    font-size: 1.6rem;
+    margin-bottom: 0.4rem;
+    display: block;
+  }
+  .tile-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.9);
+    line-height: 1.3;
+  }
+  .tile-bg {
+    position: absolute;
+    inset: 0;
+    opacity: 0.12;
+    font-size: 5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+  .t1  { background: var(--clay);  grid-column: 1; grid-row: 1 / 3; }
+  .t2  { background: var(--teal);  grid-column: 2; grid-row: 1; }
+  .t3  { background: var(--plum);  grid-column: 3; grid-row: 1 / 3; }
+  .t4  { background: var(--sage);  grid-column: 2; grid-row: 2; }
+  .t5  { background: #1A4A6B;      grid-column: 1; grid-row: 3; }
+  .t6  { background: var(--dust);  grid-column: 2 / 4; grid-row: 3; }
+  .t7  { background: #3A4A1A;      grid-column: 1 / 3; grid-row: 4; }
+  .t8  { background: #4A1A3A;      grid-column: 3; grid-row: 4; }
+
+  /* ── INTRO BAND ── */
+  .band {
+    background: var(--amber);
+    padding: 1.1rem 5rem;
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    overflow: hidden;
+  }
+  .band-stat {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    white-space: nowrap;
+  }
+  .band-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    font-weight: 900;
+    color: var(--navy);
+  }
+  .band-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(13,27,42,0.7);
+  }
+  .band-sep { color: rgba(13,27,42,0.25); font-size: 1.4rem; }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 6rem 5rem; }
+  .section-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--clay);
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    font-weight: 900;
+    line-height: 1.15;
+    color: var(--navy);
+    margin-bottom: 1rem;
+  }
+  .section-lead {
+    font-size: 1.05rem;
+    color: var(--slate);
+    max-width: 580px;
+    line-height: 1.75;
+  }
+
+  /* ── WHAT WE TRAIN ── */
+  .training { background: var(--cream); }
+  .training-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: end;
+    margin-bottom: 4rem;
+  }
+  .training-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5px;
+    background: #ddd;
+    border: 1.5px solid #ddd;
+  }
+  .training-card {
+    background: #fff;
+    padding: 2rem 1.75rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s;
+  }
+  .training-card:hover { transform: translateY(-2px); z-index: 1; }
+  .card-accent {
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+  }
+  .card-icon { font-size: 1.8rem; margin-bottom: 1rem; display: block; }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 0.6rem;
+    line-height: 1.3;
+  }
+  .card-desc {
+    font-size: 0.84rem;
+    color: var(--slate);
+    line-height: 1.65;
+    margin-bottom: 1.1rem;
+  }
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .tag {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.55rem;
+    border-radius: 2px;
+    background: var(--cream);
+    color: var(--slate);
+  }
+
+  /* ── WHO WE SERVE ── */
+  .audience { background: var(--navy); }
+  .audience .section-title { color: #fff; }
+  .audience .section-lead { color: rgba(255,255,255,0.6); }
+  .audience .section-eyebrow { color: var(--amber); }
+  .audience-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+  .audience-item {
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.04);
+    padding: 1.5rem 1.25rem;
+    border-radius: 3px;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .audience-item:hover {
+    background: rgba(232,168,51,0.08);
+    border-color: rgba(232,168,51,0.3);
+  }
+  .audience-icon { font-size: 1.5rem; margin-bottom: 0.6rem; display: block; }
+  .audience-name {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.4;
+  }
+
+  /* ── HOW WE TRAIN ── */
+  .formats { background: var(--light); }
+  .formats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    margin-top: 3.5rem;
+  }
+  .format-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .format-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem;
+    background: #fff;
+    border-left: 3px solid var(--amber);
+    transition: border-color 0.2s;
+  }
+  .format-item:hover { border-color: var(--clay); }
+  .format-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 2px; }
+  .format-name {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--navy);
+    margin-bottom: 0.2rem;
+  }
+  .format-desc { font-size: 0.83rem; color: var(--slate); }
+  .formats-right {
+    background: var(--navy);
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .formats-right::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(232,168,51,0.08);
+  }
+  .formats-pull {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.3;
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+  .formats-pull em {
+    font-style: italic;
+    color: var(--amber);
+  }
+  .formats-body {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.75;
+    position: relative;
+    z-index: 1;
+  }
+  .formats-pillars {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    position: relative;
+    z-index: 1;
+  }
+  .pillar-tag {
+    font-size: 0.73rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--amber);
+    border: 1px solid rgba(232,168,51,0.35);
+    padding: 0.3rem 0.7rem;
+    border-radius: 2px;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    background: var(--clay);
+    padding: 7rem 5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .cta-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+  .cta-sub {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.75;
+  }
+  .cta-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .cta-card {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 1.5rem 1.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    text-decoration: none;
+  }
+  .cta-card:hover { background: rgba(255,255,255,0.18); }
+  .cta-card-text { }
+  .cta-card-title {
+    font-weight: 700;
+    font-size: 1rem;
+    color: #fff;
+    margin-bottom: 0.2rem;
+  }
+  .cta-card-desc { font-size: 0.82rem; color: rgba(255,255,255,0.65); }
+  .cta-arrow { color: var(--amber); font-size: 1.3rem; flex-shrink: 0; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    padding: 2.5rem 5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--amber);
+  }
+  .footer-logo span { color: rgba(255,255,255,0.5); }
+  .footer-copy {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.35);
+  }
+  .footer-tagline {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.4);
+    font-style: italic;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 5rem 2rem 3rem; }
+    .hero-right { min-height: 280px; grid-template-rows: repeat(4, 70px); padding-top: 0; }
+    .band { padding: 1rem 2rem; flex-wrap: wrap; gap: 1.5rem; }
+    section { padding: 4rem 2rem; }
+    .training-header { grid-template-columns: 1fr; gap: 1rem; }
+    .formats-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .cta-section { grid-template-columns: 1fr; gap: 2.5rem; padding: 4rem 2rem; }
+    footer { padding: 2rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Tapadik<span> Training</span></div>
+  <ul class="nav-links">
+    <li><a href="#training">What We Train</a></li>
+    <li><a href="#audience">Who We Serve</a></li>
+    <li><a href="#how">How We Train</a></li>
+    <li><a href="#cta" class="nav-cta">Get Started</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding:0;">
+  <div class="hero-left">
+    <span class="hero-eyebrow">Training &amp; Professional Development</span>
+    <h1 class="hero-headline">
+      Build Skills.<br>
+      <em>Strengthen</em><br>
+      Talent. Create<br>Opportunity.
+    </h1>
+    <p class="hero-sub">
+      Practical training in media, digital tools, language, and creative skills — designed for individuals, teams, and community organizations ready to grow.
+    </p>
+    <div class="hero-actions">
+      <a href="#cta" class="btn-primary">Request a Consultation</a>
+      <a href="#training" class="btn-ghost">Explore Programs</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="tile t1">
+      <span class="tile-icon">🎙️</span>
+      <span class="tile-label">Media &amp;<br>Journalism</span>
+    </div>
+    <div class="tile t2">
+      <span class="tile-icon">🎬</span>
+      <span class="tile-label">Video &amp;<br>Content</span>
+    </div>
+    <div class="tile t3">
+      <span class="tile-icon">✊</span>
+      <span class="tile-label">Human Rights<br>&amp; Advocacy</span>
+    </div>
+    <div class="tile t4">
+      <span class="tile-icon">🌐</span>
+      <span class="tile-label">Languages</span>
+    </div>
+    <div class="tile t5">
+      <span class="tile-icon">💻</span>
+      <span class="tile-label">Web Design<br>&amp; Digital</span>
+    </div>
+    <div class="tile t6">
+      <span class="tile-icon">📈</span>
+      <span class="tile-label">Digital Marketing &amp; Online Growth</span>
+    </div>
+    <div class="tile t7">
+      <span class="tile-icon">🤖</span>
+      <span class="tile-label">AI-Powered Business &amp; Productivity</span>
+    </div>
+    <div class="tile t8">
+      <span class="tile-icon">🧵</span>
+      <span class="tile-label">Sewing &amp;<br>Fashion</span>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAND -->
+<div class="band">
+  <div class="band-stat">
+    <span class="band-num">11</span>
+    <span class="band-label">Training Areas</span>
+  </div>
+  <span class="band-sep">·</span>
+  <div class="band-stat">
+    <span class="band-num">4</span>
+    <span class="band-label">Languages Supported</span>
+  </div>
+  <span class="band-sep">·</span>
+  <div class="band-stat">
+    <span class="band-num">10+</span>
+    <span class="band-label">Learning Formats</span>
+  </div>
+  <span class="band-sep">·</span>
+  <div class="band-stat">
+    <span class="band-num">100%</span>
+    <span class="band-label">Practical &amp; Hands-On</span>
+  </div>
+</div>
+
+<!-- WHAT WE TRAIN -->
+<section class="training" id="training">
+  <div class="training-header">
+    <div>
+      <div class="section-eyebrow">What We Train</div>
+      <h2 class="section-title">Skills for today's world — and tomorrow's</h2>
+    </div>
+    <p class="section-lead">
+      Our programs combine hands-on learning, cultural knowledge, digital tools, and real-world application. Whether you're building a career, launching a business, or learning something new — Tapadik has a program for you.
+    </p>
+  </div>
+  <div class="training-grid">
+
+    <div class="training-card">
+      <div class="card-accent" style="background:var(--clay)"></div>
+      <span class="card-icon">🎙️</span>
+      <div class="card-title">Media, Communications &amp; Journalism</div>
+      <p class="card-desc">Communicate clearly, tell powerful stories, and produce professional content across platforms.</p>
+      <div class="card-tags">
+        <span class="tag">News Writing</span>
+        <span class="tag">Podcasting</span>
+        <span class="tag">Media Ethics</span>
+        <span class="tag">Public Speaking</span>
+      </div>
+    </div>
+
+    <div class="training-card">
+      <div class="card-accent" style="background:var(--teal)"></div>
+      <span class="card-icon">🎬</span>
+      <div class="card-title">Video Production &amp; Content Creation</div>
+      <p class="card-desc">Plan, shoot, edit, and publish professional video content for business, media, and social platforms.</p>
+      <div class="card-tags">
+        <span class="tag">Mobile Video</span>
+        <span class="tag">YouTube</span>
+        <span class="tag">Reels &amp; Shorts</span>
+        <span class="tag">Editing</span>
+      </div>
+    </div>
+
+    <div class="training-card">
+      <div class="card-accent" style="background:var(--plum)"></div>
+      <span class="card-icon">✊</span>
+      <div class="card-title">Human Rights &amp; Civic Communication</div>
+      <p class="card-desc">Communicate social issues with clarity, dignity, and impact for organizations and advocates.</p>
+      <div class="card-tags">
+        <span class="tag">Advocacy Writing</span>
+        <span class="tag">Civic Education</span>
+        <span class="tag">Campaign Messaging</span>
+      </div>
+    </div>
+
+    <div class="training-card">
+      <div class="card-accent" style="background:var(--sage)"></div>
+      <span class="card-icon">🌐</span>
+      <div class="card-title">Languages &amp; Multilingual Communication</div>
+      <p class="card-desc">Support for multilingual growth across English, French, Lingala, and Swahili — for families and professionals.</p>
+      <div class="card-tags">
+        <span class="tag">English</span>
+        <span class="tag">French</span>
+        <span class="tag">Lingala</span>
+        <span class="tag">Swahili</span>
+      </div>
+    </div>
+
+    <div class="training-card">
+      <div class="card-accent" style="background:#1A4A6B"></div>
+      <span class="card-icon">💻</span>
+      <div class="card-title">Web Design &amp; Digital Skills</div>
+      <p class="card-desc">Build, manage, and improve websites for businesses, nonprofits, and personal brands.</p>
+      <div class="card-tags">
+        <span class="tag">WordPress</span>
+        <span class="tag">Elementor</span>
+        <span class="tag">SEO Basics</span>
+        <span class="tag">UX Basics</span>
+      </div>
+    </div>
+
+    <div class="training-card">
+      <div class="card-accent" style="background:var(--amber)"></div>
+      <span class="card-icon">📈</span>
+      <div class="card-title">Digital Marketing &amp; Online Growth</div>
+      <p class="card-desc">Understand and use digital marketing strategically to grow your brand, audience, and revenue.</p>
+      <div class="card-tags">
+        <span class="tag">Social Media</span>
+        <span class="tag">Email Marketing</span>
+        <span class="tag">Analytics</span>
+        <span class="tag">Branding</span>
+      </div>
+    </div>
+
+    <div class="training-card">
+      <div class="card-accent" style="background:var(--dust)"></div>
+      <span class="card-icon">🤖</span>
+      <div class="card-title">AI-Powered Creation &amp; Business Productivity</div>
+      <p class="card-desc">Use AI responsibly to improve creativity, communication, and business systems.</p>
+      <div class="card-tags">
+        <span class="tag">AI Writing</span>
+        <span class="tag">Prompt Basics</span>
+        <span class="tag">AI Marketing</span>
+        <span class="tag">Ethical AI</span>
+      </div>
+    </div>
+
+    <div class="training-card">
+      <div class="card-accent" style="background:#9B6BB5"></div>
+      <span class="card-icon">🧵</span>
+      <div class="card-title">Sewing Basics &amp; Fashion Skills</div>
+      <p class="card-desc">Beginner-friendly sewing and fashion training for personal creativity or small business development.</p>
+      <div class="card-tags">
+        <span class="tag">Sewing Machine</span>
+        <span class="tag">Alterations</span>
+        <span class="tag">Upcycling</span>
+      </div>
+    </div>
+
+    <div class="training-card">
+      <div class="card-accent" style="background:#B58B50"></div>
+      <span class="card-icon">💇</span>
+      <div class="card-title">Hair Design Basics</div>
+      <p class="card-desc">Foundational hair design skills for personal use, family care, or future business exploration.</p>
+      <div class="card-tags">
+        <span class="tag">Styling</span>
+        <span class="tag">Braiding Basics</span>
+        <span class="tag">Natural Hair</span>
+      </div>
+    </div>
+
+    <div class="training-card">
+      <div class="card-accent" style="background:var(--clay)"></div>
+      <span class="card-icon">🍲</span>
+      <div class="card-title">African Cuisine Basics</div>
+      <p class="card-desc">Celebrate culture through food — beginner-friendly African cooking training for home and business.</p>
+      <div class="card-tags">
+        <span class="tag">Traditional Techniques</span>
+        <span class="tag">Meal Prep</span>
+        <span class="tag">Catering Concepts</span>
+      </div>
+    </div>
+
+    <div class="training-card" style="grid-column: span 2; background: var(--navy);">
+      <div class="card-accent" style="background:var(--amber)"></div>
+      <span class="card-icon">⚙️</span>
+      <div class="card-title" style="color:#fff;">Custom &amp; Additional Training</div>
+      <p class="card-desc" style="color:rgba(255,255,255,0.55);">Career readiness, entrepreneurship, nonprofit support, freelancing, business communication, community leadership, and more — customized for your team or organization.</p>
+      <div class="card-tags">
+        <span class="tag">Career Readiness</span>
+        <span class="tag">Entrepreneurship</span>
+        <span class="tag">Nonprofit Support</span>
+        <span class="tag">Freelancing</span>
+        <span class="tag">Leadership</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHO WE SERVE -->
+<section class="audience" id="audience">
+  <div class="section-eyebrow">Who We Serve</div>
+  <h2 class="section-title">Training designed for real people, real goals</h2>
+  <p class="section-lead">Tapadik programs are built for learners at every stage — from first-time beginners to seasoned professionals ready to level up.</p>
+  <div class="audience-grid">
+    <div class="audience-item">
+      <span class="audience-icon">🙋</span>
+      <div class="audience-name">Individuals Seeking New Skills</div>
+    </div>
+    <div class="audience-item">
+      <span class="audience-icon">🚀</span>
+      <div class="audience-name">Entrepreneurs &amp; Small Business Owners</div>
+    </div>
+    <div class="audience-item">
+      <span class="audience-icon">🌍</span>
+      <div class="audience-name">Immigrants &amp; Multilingual Families</div>
+    </div>
+    <div class="audience-item">
+      <span class="audience-icon">🎓</span>
+      <div class="audience-name">Youth &amp; Young Adults</div>
+    </div>
+    <div class="audience-item">
+      <span class="audience-icon">👩‍💼</span>
+      <div class="audience-name">Women Building Income-Generating Skills</div>
+    </div>
+    <div class="audience-item">
+      <span class="audience-icon">🏛️</span>
+      <div class="audience-name">Nonprofits &amp; Community Organizations</div>
+    </div>
+    <div class="audience-item">
+      <span class="audience-icon">📡</span>
+      <div class="audience-name">Media &amp; Communication Teams</div>
+    </div>
+    <div class="audience-item">
+      <span class="audience-icon">⛪</span>
+      <div class="audience-name">Churches &amp; Community Groups</div>
+    </div>
+    <div class="audience-item">
+      <span class="audience-icon">📚</span>
+      <div class="audience-name">Schools &amp; Training Programs</div>
+    </div>
+    <div class="audience-item">
+      <span class="audience-icon">📊</span>
+      <div class="audience-name">Professionals Seeking Career Growth</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW WE TRAIN -->
+<section class="formats" id="how">
+  <div class="section-eyebrow">How We Train</div>
+  <h2 class="section-title">Practical. Accessible. Results-focused.</h2>
+  <div class="formats-grid">
+    <div class="format-list">
+      <div class="format-item">
+        <span class="format-icon">🧑‍🏫</span>
+        <div>
+          <div class="format-name">One-on-One Coaching</div>
+          <div class="format-desc">Personalized guidance tailored to your specific goals and pace.</div>
+        </div>
+      </div>
+      <div class="format-item">
+        <span class="format-icon">👥</span>
+        <div>
+          <div class="format-name">Group Workshops</div>
+          <div class="format-desc">Collaborative learning in small, focused groups with peer support.</div>
+        </div>
+      </div>
+      <div class="format-item">
+        <span class="format-icon">💻</span>
+        <div>
+          <div class="format-name">Online Sessions</div>
+          <div class="format-desc">Flexible remote training accessible from wherever you are.</div>
+        </div>
+      </div>
+      <div class="format-item">
+        <span class="format-icon">🏢</span>
+        <div>
+          <div class="format-name">In-Person Training</div>
+          <div class="format-desc">Face-to-face instruction with hands-on practice and direct feedback.</div>
+        </div>
+      </div>
+      <div class="format-item">
+        <span class="format-icon">⚡</span>
+        <div>
+          <div class="format-name">Beginner Bootcamps</div>
+          <div class="format-desc">Intensive short-course formats for rapid skill acquisition.</div>
+        </div>
+      </div>
+      <div class="format-item">
+        <span class="format-icon">🏗️</span>
+        <div>
+          <div class="format-name">Custom Organizational Training</div>
+          <div class="format-desc">Tailored programs built around your team's unique needs and goals.</div>
+        </div>
+      </div>
+    </div>
+    <div class="formats-right">
+      <div class="formats-pull">
+        Training should be <em>useful, culturally aware,</em> and connected to real opportunity.
+      </div>
+      <p class="formats-body">
+        The world is changing quickly. Digital tools, media platforms, AI systems, and communication methods are evolving every day. Tapadik helps learners build practical skills they can use immediately — to work better, communicate better, create better, and grow stronger professionally.
+        <br><br>
+        We believe knowledge only creates progress when people can actually use it. That's why every Tapadik program is built around real-world application, not just theory.
+      </p>
+      <div class="formats-pillars">
+        <span class="pillar-tag">Practical Skills</span>
+        <span class="pillar-tag">Cultural Intelligence</span>
+        <span class="pillar-tag">Digital Innovation</span>
+        <span class="pillar-tag">Human-Centered Teaching</span>
+        <span class="pillar-tag">Real-World Application</span>
+        <span class="pillar-tag">Professional Standards</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="cta" style="padding-top:6rem;padding-bottom:6rem;">
+  <div>
+    <h2 class="cta-headline">Ready to Learn, Grow, or Train Your Team?</h2>
+    <p class="cta-sub">
+      Tapadik offers flexible training programs for individuals, groups, businesses, nonprofits, and community organizations. Let's build something together.
+    </p>
+  </div>
+  <div class="cta-cards">
+    <a href="#" class="cta-card">
+      <div class="cta-card-text">
+        <div class="cta-card-title">Request a Training Consultation</div>
+        <div class="cta-card-desc">Talk to us about your goals — we'll recommend the right program.</div>
+      </div>
+      <span class="cta-arrow">→</span>
+    </a>
+    <a href="#" class="cta-card">
+      <div class="cta-card-text">
+        <div class="cta-card-title">Explore Custom Workshops</div>
+        <div class="cta-card-desc">Build a training program designed specifically for your team or community.</div>
+      </div>
+      <span class="cta-arrow">→</span>
+    </a>
+    <a href="#" class="cta-card">
+      <div class="cta-card-text">
+        <div class="cta-card-title">Partner With Tapadik</div>
+        <div class="cta-card-desc">Collaborate on professional development programs for your organization.</div>
+      </div>
+      <span class="cta-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Tapadik<span> Training &amp; Professional Development</span></div>
+  <div class="footer-tagline">Build Skills. Strengthen Talent. Create Opportunity.</div>
+  <div class="footer-copy">© 2025 Tapadik. All rights reserved.</div>
+</footer>
+
+</body>
 </html>
